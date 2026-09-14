@@ -7,7 +7,7 @@
 | Problemática | Muchas personas no llevan un control claro de sus ingresos y gastos, lo que dificulta identificar en qué se les va el dinero, cumplir metas de ahorro o detectar gastos innecesarios. |
 | Relevancia | La falta de educación financiera y de herramientas accesibles contribuye a problemas de sobreendeudamiento y ahorro insuficiente. |
 | Qué se construirá | Una aplicación web que permite registrar ingresos y gastos, clasificarlos por categorías, definir presupuestos y metas de ahorro, y visualizar reportes gráficos. |
-| A quién va dirigido | Personas naturales sin conocimientos contables: estudiantes, trabajadores independientes, familias. |
+| A quién va dirigido | Al profesor como usuario |
 | Plataforma | Aplicación web, con diseño responsive (escritorio, tablet y móvil). |
  
 ## Grupo de trabajo
