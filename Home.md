@@ -1,4 +1,4 @@
-# FinControl – App de control de gastos personales
+# Pagina de control de gastos personales FinControl
  
 ## Contexto
  
