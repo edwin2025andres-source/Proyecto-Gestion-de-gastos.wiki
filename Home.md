@@ -1,4 +1,4 @@
-# Pagina de control de gastos personales FinControl
+# Pagina de gestion de gastos personales_FinControl
  
 ## Contexto
  
