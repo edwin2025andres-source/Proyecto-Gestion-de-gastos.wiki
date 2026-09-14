@@ -21,7 +21,7 @@
 | Página | Contenido |
 |---|---|
 | [Listado HU](Listado-HU) | Tabla con todas las historias de usuario |
-| [HU001](HU001) – [HU010](HU010) | Detalle de cada historia de usuario |
+| [HU001](HU001), [HU002](HU002), [HU003](HU003), [HU004](HU004), [HU005](HU005), [HU006](HU006), [HU007](HU007), [HU008](HU008), [HU009](HU009), [HU010](HU010)| Detalle de cada historia de usuario |
 | [Requerimientos No Funcionales](Requerimientos-No-Funcionales) | Requerimientos no funcionales por atributo de calidad |
 | [Diagrama Clases](Diagrama-Clases) | Diagrama de clases del sistema |
 | [Diagrama Secuencias](Diagrama-Secuencias) | Diagrama de secuencia de un flujo clave |
