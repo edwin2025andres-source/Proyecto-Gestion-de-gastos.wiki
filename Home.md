@@ -30,3 +30,4 @@
 | [Herramientas](Herramientas) | Lenguajes y tecnologías usadas |
 | [Estimacion de Costos](Estimacion-de-Costos) | Estimación de recursos e infraestructura |
 | [Gestion de Riesgos](Gestion-de-Riesgos) | Riesgos identificados y planes de mitigación |
+| [Cronograma](Cronograma) | Plan de trabajo de seis semanas, actividades y entregables por hito |

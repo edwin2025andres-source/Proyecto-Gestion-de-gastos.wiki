@@ -1,14 +1,20 @@
-# Herramientas
- 
-| Categoría | Herramienta | Descripción | Justificación |
-|---|---|---|---|
-| Frontend | React + Tailwind CSS | Librería de JavaScript para construir interfaces dinámicas, con utilidades CSS para estilos. | Permite componentes reutilizables y un diseño responsive consistente sin escribir CSS desde cero. |
-| Gráficos | Chart.js / Recharts | Librerías para gráficos de torta y barras. | Ligeras, bien documentadas y fáciles de integrar en React. |
-| Backend | Node.js + Express | Entorno de ejecución y framework para el servidor. | Mismo lenguaje en frontend y backend, rápido de levantar y con amplio soporte de librerías. |
-| Base de datos | PostgreSQL | Motor de base de datos relacional. | Los datos (usuarios, movimientos, categorías, presupuestos, metas) tienen relaciones claras que requieren integridad referencial. |
-| Autenticación | JWT | Estándar de tokens para sesiones sin estado. | Fácil integración con Express y adecuado para una app web de un solo desarrollador. |
-| Exportación | pdfkit / exceljs | Librerías Node para generar PDF y Excel. | Permiten exportar reportes directamente desde el backend. |
-| Control de versiones | Git + GitHub | Sistema de control de versiones y repositorio en la nube. | Historial de cambios y alojamiento de esta wiki, sin costo. |
-| Hosting / Deploy | Vercel (frontend) + Render/Railway (backend + BD) | Plataformas de despliegue en la nube. | Planes gratuitos, despliegue simple, ideal para un proyecto académico de un solo desarrollador. |
-| Editor de código | Visual Studio Code | Editor de código gratuito. | Amplio soporte de extensiones para JavaScript/React/Node. |
-| Pruebas de API | Postman | Herramienta para probar endpoints del backend. | Permite verificar el funcionamiento de los endpoints antes de integrarlos al frontend. |
+# Herramientas y arquitectura implementadas
+
+Esta página describe las tecnologías usadas en la versión actual de FinControl. Se actualiza para mantener la documentación alineada con el código del repositorio.
+
+| Capa / necesidad | Herramienta | Uso en el proyecto |
+|---|---|---|
+| Interfaz | HTML, CSS y JavaScript | Interfaz web sin framework frontend; incluye diseño responsive para escritorio, tableta y móvil. |
+| Servidor y API | Node.js + Express | Sirve los archivos web y expone rutas REST para autenticación, movimientos, categorías, presupuestos, alertas, metas y reportes. |
+| Base de datos | SQLite (`node:sqlite`) | Guarda los datos localmente en `data/fincontrol.sqlite`, con claves foráneas e índices. |
+| Autenticación | bcryptjs + JSON Web Token | Hash de contraseñas y token de sesión para proteger las rutas privadas. En producción requiere un secreto JWT fuerte y HTTPS. |
+| Reportes | PDFKit + ExcelJS | Genera descargas PDF y Excel con los movimientos del período seleccionado. |
+| Control de versiones y wiki | Git + GitHub | Mantiene el código y la documentación versionados. La Wiki vive en un repositorio separado asociado al proyecto. |
+| Desarrollo | Visual Studio Code + npm | Edición del código e instalación de dependencias declaradas en `package.json`. |
+| Acceso remoto temporal | Cloudflare Quick Tunnel (opcional) | Permite acceder desde Internet al servidor local mientras el Mac y el túnel estén encendidos. No es un despliegue permanente. |
+
+## Entorno y despliegue
+
+- En desarrollo, el servidor se inicia con `npm start` y escucha en el puerto configurado por `PORT` (3000 por defecto).
+- La base SQLite está en disco local. No se debe guardar la base de usuarios en GitHub; el archivo está excluido por `.gitignore`.
+- Para una publicación estable se necesita un servicio que ejecute Node.js, use HTTPS y conserve el directorio de datos mediante almacenamiento persistente. Si se migra a otra base de datos o framework, esta página y los diagramas deben actualizarse.
