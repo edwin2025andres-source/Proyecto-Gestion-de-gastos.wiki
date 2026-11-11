@@ -33,7 +33,7 @@ GET /api/backup requiere BACKUP_TOKEN como Bearer token en el encabezado Authori
 
 En una terminal privada, configura el token desde Render > servicio FinControl > Environment. No lo guardes en el repositorio ni lo compartas.
 
-	xport BACKUP_TOKEN='pega-aquí-el-token-configurado-en-Render'
+	export BACKUP_TOKEN='pega-aquí-el-token-configurado-en-Render'
 	curl --fail --show-error \
 	  -H "Authorization: Bearer $BACKUP_TOKEN" \
 	  "https://fincontrol-i46e.onrender.com/api/backup" \
