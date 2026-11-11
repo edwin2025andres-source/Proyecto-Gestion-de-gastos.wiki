@@ -1,33 +1,46 @@
-# Pagina de gestion de gastos personales_FinControl
- 
-## Contexto
- 
+# FinControl · Gestión de gastos personales
+
+## Contexto del proyecto
+
 | Aspecto | Descripción |
 |---|---|
-| Problemática | Muchas personas no llevan un control claro de sus ingresos y gastos, lo que dificulta identificar en qué se les va el dinero, cumplir metas de ahorro o detectar gastos innecesarios. |
-| Relevancia | La falta de educación financiera y de herramientas accesibles contribuye a problemas de sobreendeudamiento y ahorro insuficiente. |
-| Qué se construirá | Una aplicación web que permite registrar ingresos y gastos, clasificarlos por categorías, definir presupuestos y metas de ahorro, y visualizar reportes gráficos. |
-| A quién va dirigido | Al profesor como usuario |
-| Plataforma | Aplicación web, con diseño responsive (escritorio, tablet y móvil). |
- 
+| Problemática | Muchas personas no llevan un control claro de sus ingresos y gastos, lo que dificulta identificar en qué se va el dinero, cumplir metas de ahorro o detectar gastos innecesarios. |
+| Solución | Aplicación web responsive para registrar ingresos y gastos, organizarlos, definir presupuestos y metas de ahorro, consultar reportes y exportar movimientos. |
+| Usuarios | Personas que desean organizar sus finanzas personales. Cada cuenta accede a sus propios datos. |
+| Plataforma | Interfaz web para escritorio y móvil, API Node.js/Express y base de datos SQLite. |
+| Estado | Funciones HU001–HU010 implementadas; ejecución local y despliegue Docker documentados. El Blueprint Render prepara una URL HTTPS con disco persistente. |
+
+## Funciones implementadas
+
+- Registro, autenticación y administración de sesión.
+- Categorías y movimientos de ingresos/gastos.
+- Resúmenes, historial y filtros.
+- Presupuestos mensuales y alertas al 80 % y 100 %.
+- Metas de ahorro y aportes.
+- Exportación PDF y Excel.
+- Persistencia SQLite, contenedor Docker y descarga de respaldo protegida por clave.
+
 ## Grupo de trabajo
- 
-| Miembro | Código | Rol | Tareas |
-|---|---|---|---|
-| Edwin Andrés Díaz Ramírez | 2220241114 | Full-stack developer | Responsable del desarrollo completo de la aplicación: levantamiento de requerimientos, diseño (UX/UI, diagramas), desarrollo frontend, desarrollo backend, base de datos, pruebas y despliegue. |
- 
-## Páginas de la wiki
- 
+
+| Miembro | Código | Rol |
+|---|---|---|
+| Edwin Andrés Díaz Ramírez | 2220241114 | Desarrollo full-stack |
+
+## Código y ejecución
+
+Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos). Requiere Node.js 22.5+ o Docker Compose v2. Para Docker: copia `.env.example` a `.env`, reemplaza ambos secretos e inicia con `docker compose up -d --build`. Para servicio público, crea un Blueprint de Render desde el repositorio y usa el disco persistente incluido en `render.yaml`.
+
+## Páginas de la Wiki
+
 | Página | Contenido |
 |---|---|
-| [Listado HU](Listado-HU) | Tabla con todas las historias de usuario |
-| [HU001](HU001), [HU002](HU002), [HU003](HU003), [HU004](HU004), [HU005](HU005), [HU006](HU006), [HU007](HU007), [HU008](HU008), [HU009](HU009), [HU010](HU010)| Detalle de cada historia de usuario |
-| [Requerimientos No Funcionales](Requerimientos-No-Funcionales) | Requerimientos no funcionales por atributo de calidad |
-| [Diagrama Clases](Diagrama-Clases) | Diagrama de clases del sistema |
-| [Diagrama Secuencias](Diagrama-Secuencias) | Diagrama de secuencia de un flujo clave |
-| [User Flow](User-Flow) | Recorrido principal del usuario |
-| [MockUps](MockUps) | Prototipos de pantallas clave |
-| [Herramientas](Herramientas) | Lenguajes y tecnologías usadas |
-| [Estimacion de Costos](Estimacion-de-Costos) | Estimación de recursos e infraestructura |
-| [Gestion de Riesgos](Gestion-de-Riesgos) | Riesgos identificados y planes de mitigación |
-| [Cronograma](Cronograma) | Plan de trabajo de seis semanas, actividades y entregables por hito |
+| [Listado de historias de usuario](Listado-HU) | HU001–HU010 |
+| [HU001](HU001), [HU002](HU002), [HU003](HU003), [HU004](HU004), [HU005](HU005), [HU006](HU006), [HU007](HU007), [HU008](HU008), [HU009](HU009), [HU010](HU010) | Detalle de historias de usuario |
+| [Requerimientos no funcionales](Requerimientos-No-Funcionales) | Atributos de calidad |
+| [Diagrama de clases](Diagrama-Clases), [Diagrama de secuencias](Diagrama-Secuencias) | Diseño del sistema |
+| [User Flow](User-Flow), [MockUps](MockUps) | Flujo y prototipos |
+| [Herramientas](Herramientas) | Tecnologías y arquitectura |
+| [Despliegue Docker y Render](Despliegue-Docker-y-Render) | Publicación, URL y persistencia |
+| [Arquitectura y datos](Arquitectura-y-datos) | API, SQLite, autenticación y respaldos |
+| [Estado del proyecto](Estado-del-proyecto) | Alcance actual y mantenimiento |
+| [Estimación de costos](Estimacion-de-Costos), [Gestión de riesgos](Gestion-de-Riesgos), [Cronograma](Cronograma) | Planificación y operación |
