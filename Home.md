@@ -8,7 +8,14 @@
 | Solución | Aplicación web responsive para registrar ingresos y gastos, organizarlos, definir presupuestos y metas de ahorro, consultar reportes y exportar movimientos. |
 | Usuarios | Personas que desean organizar sus finanzas personales. Cada cuenta accede a sus propios datos. |
 | Plataforma | Interfaz web para escritorio y móvil, API Node.js/Express, SQLite local y PostgreSQL alojado. |
-| Estado | Funciones HU001–HU010 implementadas; Docker local y despliegue gratuito Render + Neon documentados. |
+| Estado | Funciones HU001–HU010 implementadas; Docker local disponible y despliegue público gratuito operativo en Render + Neon. |
+
+## Sitio publicado
+
+**Aplicación:** [https://fincontrol-i46e.onrender.com](https://fincontrol-i46e.onrender.com)  
+**Estado:** el chequeo GET /api/health responde con estado ok y PostgreSQL conectada.
+
+La base alojada es PostgreSQL en Neon. Render Free puede suspender el servicio por inactividad y la primera visita tras la suspensión tarda más. Los datos permanecen en la base Neon, dentro de sus cuotas gratuitas.
 
 ## Funciones implementadas
 
@@ -28,7 +35,7 @@
 
 ## Código y ejecución
 
-Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos). Requiere Node.js 22.5+ o Docker Compose v2. Para Docker local: copia `.env.example` a `.env`, reemplaza los secretos e inicia con `docker compose up -d --build`. Para la URL pública gratuita, crea una base Neon PostgreSQL, configura `DATABASE_URL` y despliega el Blueprint Render Free.
+Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos). Requiere Node.js 22.5+ o Docker Compose v2. Para Docker local: copia .env.example a .env, reemplaza los secretos e inicia con docker compose up -d --build. Render sincroniza los cambios publicados en la rama main.
 
 ## Páginas de la Wiki
 
