@@ -21,4 +21,4 @@ Esta página describe las tecnologías usadas en la versión actual de FinContro
 - Para Compose, configura `.env` desde `.env.example` y ejecuta `docker compose up -d --build`.
 - En el contenedor, SQLite está en `/app/data`; Compose y Render montan almacenamiento persistente en esa ruta.
 - La base, el `.env` y los reportes generados están excluidos de Git. Guarda respaldos fuera del repositorio.
-- Render ofrece una URL HTTPS al publicar el Blueprint; ejecutar Docker por sí solo en el computador no crea una URL pública permanente.
+- Render ofrece una URL HTTPS al publicar el Blueprint; el disco persistente requiere un plan de pago. Ejecutar Docker por sí solo en el computador no crea una URL pública permanente.

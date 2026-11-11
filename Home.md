@@ -28,7 +28,7 @@
 
 ## Código y ejecución
 
-Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos). Requiere Node.js 22.5+ o Docker Compose v2. Para Docker: copia `.env.example` a `.env`, reemplaza ambos secretos e inicia con `docker compose up -d --build`. Para servicio público, crea un Blueprint de Render desde el repositorio y usa el disco persistente incluido en `render.yaml`.
+Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos). Requiere Node.js 22.5+ o Docker Compose v2. Para Docker: copia `.env.example` a `.env`, reemplaza ambos secretos e inicia con `docker compose up -d --build`. Para servicio público, crea un Blueprint de Render desde el repositorio y usa el disco persistente incluido en `render.yaml`; el disco exige un plan de pago.
 
 ## Páginas de la Wiki
 

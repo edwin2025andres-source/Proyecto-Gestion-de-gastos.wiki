@@ -19,7 +19,7 @@ Compose conserva los datos en el volumen `fincontrol_data`, montado en `/app/dat
 4. El Blueprint genera `JWT_SECRET` y `BACKUP_TOKEN`, revisa `/api/health` y monta un disco persistente de 1 GB en `/app/data`.
 5. Abre la dirección HTTPS asignada por Render.
 
-El plan debe admitir discos persistentes. Mantén una sola instancia al usar SQLite en disco. El disco no sustituye a respaldos externos.
+El Blueprint configura el plan de entrada `0.5c-512mb` y un disco persistente. Render requiere un servicio de pago para montar discos; el servicio con disco queda limitado a una instancia. Verifica el precio vigente en el panel antes de crear el servicio. El disco no sustituye a respaldos externos.
 
 ## Descargar la base de datos
 
