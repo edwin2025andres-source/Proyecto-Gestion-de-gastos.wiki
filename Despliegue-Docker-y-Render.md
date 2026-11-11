@@ -1,42 +1,45 @@
-# Despliegue Docker y Render
+# Despliegue gratis: Docker local, Render Free y Neon
 
-## Docker Compose
+## Requisitos
 
-Requiere Docker Desktop/Engine y Compose v2.
+- Docker Desktop/Engine con Compose v2 para desarrollo local.
+- Cuentas gratuitas de Render y Neon para publicar la aplicación con base persistente.
+
+## Docker Compose local
 
 1. Copia `.env.example` a `.env`.
-2. Sustituye `JWT_SECRET` y `BACKUP_TOKEN` por secretos aleatorios distintos (en macOS/Linux: `openssl rand -hex 32`).
-3. Inicia con `docker compose up -d --build`.
-4. Abre `http://localhost:3000`; verifica `/api/health`.
+2. Reemplaza `JWT_SECRET` y `BACKUP_TOKEN` por valores aleatorios diferentes.
+3. Ejecuta `docker compose up -d --build`.
+4. Abre `http://localhost:3000`; el chequeo es `/api/health`.
 
-Compose conserva los datos en el volumen `fincontrol_data`, montado en `/app/data`. `docker compose down` conserva el volumen. `docker compose down -v` borra la base.
+Docker usa SQLite en `/app/data`, guardada en el volumen `fincontrol_data`. `docker compose down` conserva el volumen; `docker compose down -v` lo borra. Deja `DATABASE_URL` vacía para SQLite.
 
-## URL pública con Render
+## URL pública con Render Free + Neon Free
 
-1. Sube el commit de despliegue a GitHub.
-2. En Render, crea un Blueprint y selecciona este repositorio.
-3. Confirma el recurso `fincontrol` y espera el build Docker.
-4. El Blueprint genera `JWT_SECRET` y `BACKUP_TOKEN`, revisa `/api/health` y monta un disco persistente de 1 GB en `/app/data`.
-5. Abre la dirección HTTPS asignada por Render.
+1. Crea un proyecto PostgreSQL gratuito en [Neon](https://neon.com/) y copia su cadena de conexión `DATABASE_URL`.
+2. Verifica la cuenta de Render y crea un Blueprint desde este repositorio.
+3. Pega `DATABASE_URL` cuando Render solicite el valor. El Blueprint genera `JWT_SECRET` y `BACKUP_TOKEN` automáticamente.
+4. Espera el despliegue y abre la URL `*.onrender.com` asignada.
 
-El Blueprint configura el plan de entrada `0.5c-512mb` y un disco persistente. Render requiere un servicio de pago para montar discos; el servicio con disco queda limitado a una instancia. Verifica el precio vigente en el panel antes de crear el servicio. El disco no sustituye a respaldos externos.
+Con `DATABASE_URL` presente, la aplicación usa PostgreSQL remoto. Render Free tiene almacenamiento de archivos efímero, así que no aloja la SQLite local. El servicio puede dormir tras 15 minutos sin tráfico y tardar cerca de un minuto en responder al primer acceso al despertar. Neon Free mantiene la base dentro de sus cuotas de cómputo y almacenamiento. Consulta las condiciones actuales en [Render](https://render.com/docs/free) y [Neon](https://neon.com/pricing).
 
-## Descargar la base de datos
+## Descargar la base
 
-La ruta `GET /api/backup` requiere `BACKUP_TOKEN` como Bearer token. No pases la clave en la URL.
+`GET /api/backup` requiere `BACKUP_TOKEN` como Bearer token en el encabezado Authorization; nunca pongas la clave en el URL. Con PostgreSQL entrega un JSON con las seis tablas leído dentro de una transacción consistente; con SQLite entrega un archivo `.sqlite` consistente.
 
 ```sh
 export BACKUP_TOKEN='tu-token-de-respaldo'
 curl --fail --show-error \
   -H "Authorization: Bearer $BACKUP_TOKEN" \
   "https://TU-SERVICIO.onrender.com/api/backup" \
-  --output fincontrol.sqlite
+  --output fincontrol-backup.json
 ```
 
-En Compose, usa `http://localhost:3000/api/backup`. Se genera una copia coherente con SQLite mediante `VACUUM INTO`, aun si hay escrituras concurrentes. Puedes verificarla con `sqlite3 fincontrol.sqlite 'PRAGMA integrity_check;'`; el resultado debe ser `ok`.
+En Compose local, usa `http://localhost:3000/api/backup` para guardar `fincontrol.sqlite`. Los respaldos contienen datos personales y hashes de contraseñas: mantenlos fuera de GitHub.
 
-## Restauración y mantenimiento
+## Límites y operación
 
-Detén el servicio antes de reemplazar su archivo `data/fincontrol.sqlite` por un respaldo. En Compose, `docker compose down`, coloca el respaldo en `data/fincontrol.sqlite` y ejecuta `docker compose up -d`. En un servicio alojado, usa un método de administración que escriba en el disco montado y mantenga permisos correctos. Guarda respaldos cifrados fuera del proveedor y prueba la restauración periódicamente.
-
-`docker compose ps` muestra la salud; `docker compose logs -f fincontrol` permite revisar errores. Si el servidor inicia en producción, pero no tiene `JWT_SECRET`, rechazará arrancar.
+- Render Free puede suspender el servicio al agotar sus cuotas mensuales; no ofrece almacenamiento local persistente.
+- Neon Free tiene cuotas de cómputo y almacenamiento; si se exceden, las conexiones pueden quedar temporalmente limitadas o requerir cambio de plan.
+- Descarga respaldos regularmente. La API entrega exportaciones; la restauración de JSON requiere importarlo a PostgreSQL con un flujo controlado.
+- `docker compose ps` muestra la salud local; `docker compose logs -f fincontrol` permite revisar errores.

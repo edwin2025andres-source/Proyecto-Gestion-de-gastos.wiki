@@ -2,24 +2,24 @@
 
 ## Objetivo
 
-Ayudar a llevar el control de ingresos, gastos, presupuestos y metas de ahorro mediante una aplicación web accesible desde computador o móvil.
+Ayudar a organizar ingresos, gastos, presupuestos y metas de ahorro en una aplicación web para computador y móvil.
 
 ## Alcance implementado
 
-- Registro e inicio de sesión.
-- Categorías y movimientos de ingresos y gastos.
-- Historial, filtros y resumen.
-- Presupuestos mensuales con alertas del 80 % y 100 %.
-- Metas de ahorro con aportes validados contra el balance disponible.
-- Reportes descargables PDF y Excel.
-- Interfaz responsive y API Express.
-- SQLite, Docker Compose, chequeo de salud y respaldo autenticado.
-- Blueprint Render para URL HTTPS y almacenamiento persistente.
+- Registro e inicio de sesión, categorías y movimientos.
+- Historial, filtros, resumen y presupuestos mensuales con alertas.
+- Metas de ahorro y aportes asociados a movimientos.
+- Reportes PDF/Excel e interfaz responsive.
+- SQLite local en Docker con volumen persistente.
+- Adaptador PostgreSQL para alojamiento público y respaldo protegido descargable.
+- Blueprint para Render Free conectado a Neon Free.
 
-## Puesta en marcha
+## Ejecución y publicación
 
-Desarrollo: Node.js 22.5+, `npm ci`, `npm start`. Docker: configura `.env` desde `.env.example` y ejecuta `docker compose up -d --build`. URL pública: crear el Blueprint Render del repositorio y confirmar el disco persistente.
+Desarrollo: Node.js 22.5+, `npm ci`, `npm start`. Docker: configura `.env` desde `.env.example` y ejecuta `docker compose up -d --build`. Publicación gratis: crea una base Neon PostgreSQL, configura su `DATABASE_URL` en el Blueprint Render y abre la URL HTTPS asignada.
 
-## Operación y próximos pasos
+Render Free puede dormir por inactividad y tiene cuotas mensuales; Neon Free aplica límites de cómputo y almacenamiento. Revisa las condiciones vigentes de ambos proveedores.
 
-Guardar fuera del servicio copias de respaldo regulares y probar restauraciones. Rotar las claves desde el entorno del proveedor. Verificar `/api/health` después de publicar. Próximas mejoras posibles: respaldos programados, migraciones versionadas, pruebas automatizadas y una base compartida si se requieren varias instancias.
+## Mantenimiento
+
+Guarda respaldos fuera del servicio, rota `JWT_SECRET` y `BACKUP_TOKEN`, y comprueba `/api/health` tras un despliegue. Próximas mejoras: restauración JSON automatizada, migraciones versionadas y respaldos programados.

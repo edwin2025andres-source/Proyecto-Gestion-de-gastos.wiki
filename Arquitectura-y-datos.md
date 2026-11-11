@@ -2,21 +2,22 @@
 
 ## Componentes
 
-- `public/`: interfaz HTML, CSS y JavaScript responsive servida por Express.
-- `server.js`: rutas REST, autenticación, lógica de presupuestos/metas y exportación.
-- `node:sqlite`: almacena información en `data/fincontrol.sqlite`.
-- `Dockerfile`: imagen Node.js 22 con dependencias de producción y chequeo de salud.
-- `compose.yaml`: puerto, variables secretas y volumen persistente `fincontrol_data`.
-- `render.yaml`: servicio Docker de una instancia con disco persistente en `/app/data`.
+- `public/`: interfaz responsive servida por Express.
+- `server.js`: rutas REST, autenticación, reglas financieras y exportaciones.
+- `database.js`: adapta `node:sqlite` para Docker local y `pg` para PostgreSQL cuando existe `DATABASE_URL`.
+- `Dockerfile` y `compose.yaml`: imagen Docker local y volumen SQLite persistente.
+- `render.yaml`: web service Render Free y configuración de secretos; `DATABASE_URL` se conecta con Neon Free.
 
-## Modelo
+## Modelo de datos
 
-Las tablas principales son `users`, `categories`, `movements`, `budgets`, `goals` y `alerts`. Las relaciones y los índices se crean al inicio mediante sentencias idempotentes `CREATE TABLE/INDEX IF NOT EXISTS`; las claves foráneas están activas.
+Las tablas principales son `users`, `categories`, `movements`, `budgets`, `goals` y `alerts`. Esquemas compatibles para SQLite y PostgreSQL se crean al iniciar, con índices y claves foráneas.
 
-## Seguridad
+## Acceso y seguridad
 
-JWT de siete días firmado por `JWT_SECRET`; contraseñas con hash bcrypt. Las rutas privadas limitan consultas por el usuario autenticado. En producción, el servidor exige `JWT_SECRET`. `/api/backup` exige `BACKUP_TOKEN` independiente y descarga una copia SQLite consistente generada con `VACUUM INTO`. Usa HTTPS y no guardes secretos ni bases de datos en GitHub.
+Las rutas privadas validan JWT firmado por `JWT_SECRET`. Contraseñas se almacenan con bcrypt y las consultas filtran por el ID autenticado. `/api/backup` está protegido con `BACKUP_TOKEN`; genera una exportación JSON consistente para PostgreSQL o una copia SQLite local.
 
-## Persistencia y escala
+Las credenciales, bases y respaldos están excluidos de Git. Usa HTTPS y almacena las copias de seguridad en un lugar privado.
 
-El contenedor es reemplazable; la base está en el volumen/disco externo montado en `/app/data`. No escales a varias instancias compartiendo el mismo archivo SQLite. Para concurrencia de múltiples instancias, evalúa una base de datos compartida y migraciones de esquema versionadas.
+## Persistencia y operación
+
+SQLite local vive en el volumen Compose `fincontrol_data`. En la web gratuita, los datos viven en Neon PostgreSQL y no en el disco efímero de Render. Render Free puede dormir por inactividad y Neon Free tiene cuotas de cómputo/almacenamiento. Las réplicas concurrentes comparten PostgreSQL; no compartas un SQLite en disco.
