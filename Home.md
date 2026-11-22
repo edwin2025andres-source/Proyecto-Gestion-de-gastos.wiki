@@ -50,4 +50,12 @@ Repositorio: [Proyecto-Gestion-de-gastos](https://github.com/edwin2025andres-sou
 | [Despliegue Docker y Render](Despliegue-Docker-y-Render) | Publicación, URL y persistencia |
 | [Arquitectura y datos](Arquitectura-y-datos) | API, SQLite, autenticación y respaldos |
 | [Estado del proyecto](Estado-del-proyecto) | Alcance actual y mantenimiento |
-| [Estimación de costos](Estimacion-de-Costos), [Gestión de riesgos](Gestion-de-Riesgos), [Cronograma](Cronograma) | Planificación y operación |
+| [Estimación de costos](Estimacion-de-Costos), [Gestión de riesgos](Gestion-de-Riesgos) | Planificación y operación |
+
+## Entrega final
+
+- La documentación de instalación está en el README del [repositorio](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos#readme).
+- [Arquitectura del software y diagrama Mermaid](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos/blob/main/docs/ARQUITECTURA.md).
+- [Pruebas automatizadas y verificación manual](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos/blob/main/docs/PRUEBAS.md).
+- [Presentación final](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos/tree/main/Entregables%20Finales).
+- El cronograma del proyecto está en [GitHub Projects](https://github.com/users/edwin2025andres-source/projects/1).

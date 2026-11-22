@@ -7,6 +7,11 @@
 - `database.js`: adapta `node:sqlite` para Docker local y `pg` para PostgreSQL cuando existe `DATABASE_URL`.
 - `Dockerfile` y `compose.yaml`: imagen Docker local y volumen SQLite persistente.
 - `render.yaml`: web service Render Free y configuración de secretos; `DATABASE_URL` se conecta con Neon Free.
+- `test/api.test.js`: pruebas de integración con base SQLite temporal.
+
+## Diagrama de arquitectura
+
+El diagrama Mermaid completo se mantiene en el [repositorio](https://github.com/edwin2025andres-source/Proyecto-Gestion-de-gastos/blob/main/docs/ARQUITECTURA.md). El navegador accede por HTTPS a Render; Express entrega la interfaz y API, valida el JWT, y se conecta a Neon PostgreSQL. En Docker local, la misma aplicación usa SQLite con volumen persistente.
 
 ## Modelo de datos
 
@@ -17,6 +22,8 @@ Las tablas principales son `users`, `categories`, `movements`, `budgets`, `goals
 Las rutas privadas validan JWT firmado por `JWT_SECRET`. Contraseñas se almacenan con bcrypt y las consultas filtran por el ID autenticado. `/api/backup` está protegido con `BACKUP_TOKEN`; genera una exportación JSON consistente para PostgreSQL o una copia SQLite local.
 
 Las credenciales, bases y respaldos están excluidos de Git. Usa HTTPS y almacena las copias de seguridad en un lugar privado.
+
+Para ver las tablas de producción, abre [Neon Console](https://console.neon.tech/) → proyecto `mi-primer-proyecto` → base `neondb` → **SQL Editor**. No compartas la cadena de conexión.
 
 ## Persistencia y operación
 
